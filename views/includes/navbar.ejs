@@ -1,0 +1,81 @@
+<style>
+  .search-btn{
+    background-color: #fe424d;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+  }
+
+  #input-btn{
+    text-align: center;
+    border-radius: 25px;
+  }
+
+  #logo-name{
+    color: #fe424d !important;
+    font-size: 1.8rem;
+    font-family: "Great Vibes", cursive;
+  }
+
+  .search-btn:hover{
+    background-color: #fe424d;
+    color: #fff;
+  }
+
+  .btn-auth, .btn-new-listing {
+    color: #fe424d !important;
+  }
+
+  .search-btn i{
+   margin-right: 0.5rem;
+  }
+
+</style>
+
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      <div class="navbar-nav">
+        <a class="nav-link" id="logo-name" href="/listings">Wanderlust</a>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search">
+          <input
+            class="form-control me-2"
+            id="input-btn"
+            type="search" 
+            placeholder="Search destinations"
+            aria-label="Search"
+          />
+          <button class="btn search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search
+          </button>
+        </form>
+
+      </div>
+
+      <div class="navbar-nav ms-auto">
+          <a class="nav-link btn btn-new-listing me-2" href="/listings/new"><b>Airbnb your home</b></a>
+
+         <% if (!currUser) { %>
+          <a class="nav-link btn-auth me-2" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link btn-auth" href="/login"><b>Log in</b></a>
+        <% } else { %>
+          <a class="nav-link btn-auth" href="/logout"><b>Log out</b></a>
+        <% } %>
+
+      </div>
+    </div>
+  </div>
+</nav>
