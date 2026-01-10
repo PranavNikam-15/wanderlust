@@ -111,7 +111,7 @@
     </div>
 
     <% if (allListings.length > 0) { %>
-        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3"></div>
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
             <% for(let listing of allListings) { %>
                 <a href="/listings/<%= listing._id %>" class="listing-links">
                     <div class="card col listing-card">
@@ -119,7 +119,7 @@
                         <div class="card-img-overlay"></div>
                         <div class="card-body">
                             <p class="card-text">
-                                <b><%= listing.title %></b> <br>
+                                <b> <%= listing.title %> </b> <br>
                                 &#8377; <%= listing.price.toLocaleString("en-IN"); %> / night
                                 <i class="tax-info"> &nbsp; &nbsp; +18% GST </i>
                             </p>
